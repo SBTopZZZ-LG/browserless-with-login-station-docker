@@ -13,7 +13,10 @@
 # s6-rc manages both services: Chrome (from base) + auth-proxy (added here).
 # ─────────────────────────────────────────────────────────────────────────────
 
-FROM lscr.io/linuxserver/chromium:latest
+# Pinned to the last linuxserver/chromium build with the classic X/svc-de s6 layout.
+# linuxserver/chromium:latest switched to the new Selkies architecture (no svc-de),
+# which breaks svc-auth-proxy dependency resolution at s6-rc compile time.
+FROM lscr.io/linuxserver/chromium:7ac003b2-ls53
 
 ARG BUILD_DATE=unknown
 ARG VCS_REF=unknown
